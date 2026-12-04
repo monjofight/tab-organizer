@@ -1,0 +1,5 @@
+.DS_Store
+
+# 個人・案件ごとのレイアウト定義はローカル専用にし、example.json のみ公開する
+layouts/*.json
+!layouts/example.json

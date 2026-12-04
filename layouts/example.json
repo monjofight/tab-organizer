@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Dev",
+    "color": "blue",
+    "urlPrefixes": [
+      "https://github.com",
+      "https://developer.mozilla.org"
+    ]
+  },
+  {
+    "title": "Docs",
+    "color": "green",
+    "urlPrefixes": [
+      "https://docs.google.com",
+      "https://drive.google.com"
+    ]
+  },
+  {
+    "title": "Social",
+    "color": "pink",
+    "urlPrefixes": [
+      "https://x.com",
+      "https://www.instagram.com"
+    ],
+    "collapsed": true
+  }
+]

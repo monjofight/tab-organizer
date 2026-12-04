@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab Organizer</title>
+  <link rel="icon" type="image/png" href="icons/icon-32.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --warn: #b45309;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --warn: #fbbf24;
+      }
+    }
+    body {
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 24px auto;
+      padding: 0 20px;
+      max-width: 860px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    header img {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    input[type="text"] {
+      font: inherit;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      width: 200px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .group {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 4px solid #999;
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .group h2 {
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+    .group ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .app {
+      color: var(--warn);
+      font-size: 12px;
+    }
+    .empty {
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    #status {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="Tab Organizer">
+    <h1>Tab Organizer</h1>
+  </header>
+  <form id="layout-form" class="toolbar">
+    <label for="layout-input">レイアウト名:</label>
+    <input id="layout-input" type="text" placeholder="example" autocomplete="off">
+    <button type="submit">下見を更新</button>
+  </form>
+  <div id="preview">読み込み中…</div>
+  <div class="actions">
+    <button id="run" class="primary" disabled>タブグループを適用</button>
+    <span id="status"></span>
+  </div>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>

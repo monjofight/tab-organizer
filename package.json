@@ -1,0 +1,10 @@
+{
+  "name": "tab-organizer",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Chrome extension to organize tabs into tab groups from layout files or via Chrome DevTools MCP.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
